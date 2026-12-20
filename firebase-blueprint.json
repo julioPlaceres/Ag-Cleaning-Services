@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "PricingConfig": {
+      "title": "PricingConfig",
+      "description": "Owner-managed calculator pricing rates for all 7 cleaning services.",
+      "type": "object",
+      "properties": {
+        "regular": { "type": "object", "description": "Regular Cleaning pricing rates" },
+        "deep": { "type": "object", "description": "Deep Cleaning pricing rates" },
+        "declutter": { "type": "object", "description": "De-Clutter & Deep Cleaning pricing rates" },
+        "moveInOut": { "type": "object", "description": "Move In/Out Cleaning pricing rates" },
+        "afterConstruction": { "type": "object", "description": "After Construction Cleaning pricing rates" },
+        "airbnb": { "type": "object", "description": "Airbnb turnover pricing rates" },
+        "commercial": { "type": "object", "description": "Commercial Cleaning pricing rates" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last pricing update" }
+      },
+      "required": [
+        "regular",
+        "deep",
+        "declutter",
+        "moveInOut",
+        "afterConstruction",
+        "airbnb",
+        "commercial",
+        "updatedAt"
+      ]
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Syracuse and Upstate NY service area pin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "county": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "zip": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "county", "zip", "lat", "lng", "notes", "createdAt"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Work portfolio photograph and caption.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "caption": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "caption", "category", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Manually curated customer review displayed on Home page.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "service": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "date": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "location", "rating", "service", "comment", "date", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer or owner profile containing PII (restricted to self or owner).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 260 },
+        "role": { "type": "string", "enum": ["customer", "owner"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "address", "role", "createdAt", "updatedAt"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Customer cleaning estimate saved as draft, submitted to owner, or marked reviewed.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "customerAddress": { "type": "string", "minLength": 0, "maxLength": 260 },
+        "serviceId": {
+          "type": "string",
+          "enum": ["regular", "deep", "declutter", "moveInOut", "afterConstruction", "airbnb", "commercial"]
+        },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "total": { "type": "number" },
+        "summaryText": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "breakdown": { "type": "array", "description": "Bounded list of itemized price rows (max 30)" },
+        "status": { "type": "string", "enum": ["draft", "submitted", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerAddress",
+        "serviceId",
+        "serviceName",
+        "total",
+        "summaryText",
+        "breakdown",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit owner/admin UID registry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/PricingConfig" },
+      "description": "Singleton pricingConfig document readable by everyone and writable only by the owner."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/Location" },
+      "description": "Service area towns and coordinates readable publicly and managed by the owner."
+    },
+    "/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryImage" },
+      "description": "Portfolio gallery photos readable publicly and managed by the owner."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer testimonials readable publicly and managed by the owner."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with PII restricted to the owning user or the business owner."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Customer cleaning quotes owned by userId, readable/manageable by the owning customer or business owner."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin/owner UID registry managed exclusively by the business owner."
+    }
+  }
+}

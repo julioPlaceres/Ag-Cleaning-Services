@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#38B6FF" />
+  <circle cx="394" cy="118" r="40" fill="#FF49B8" />
+  <text
+    x="256"
+    y="314"
+    text-anchor="middle"
+    font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif"
+    font-weight="800"
+    font-size="196"
+    letter-spacing="-8"
+    fill="#FFFFFF"
+  >AG</text>
+</svg>

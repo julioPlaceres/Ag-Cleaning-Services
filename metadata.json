@@ -1,0 +1,8 @@
+{
+  "name": "AG Organizing & Cleaning Services LLC",
+  "description": "Residential and commercial cleaning and organizing services PWA serving Syracuse and Upstate New York with instant quote calculator, interactive service area map, gallery, customer portal, and owner dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
