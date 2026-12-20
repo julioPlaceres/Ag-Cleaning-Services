@@ -484,7 +484,15 @@ export async function ensureUserProfile(userId, initialData) {
   try {
     const snap = await getDoc(docRef);
     if (snap.exists()) {
-      return { id: snap.id, ...snap.data() };
+      const existingData = snap.data();
+      if (initialData.role === 'owner' && existingData.role !== 'owner') {
+        await updateDoc(docRef, {
+          role: 'owner',
+          updatedAt: serverTimestamp(),
+        });
+        return { id: snap.id, ...existingData, role: 'owner' };
+      }
+      return { id: snap.id, ...existingData };
     }
     const payload = {
       name: clampString(initialData.name || 'Customer', 120),

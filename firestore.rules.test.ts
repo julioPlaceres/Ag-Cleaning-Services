@@ -53,7 +53,8 @@ test('rules contain default-deny catch-all, all blueprint collections, and Eight
     assert.ok(rulesText.includes(`match /${col}/`), `Missing match block for ${col}`);
   }
   assert.ok(rulesText.includes("request.auth.token.email_verified == true"));
-  assert.ok(rulesText.includes("request.auth.token.email == 'cafecitocondios7@gmail.com'"));
+  assert.ok(rulesText.includes("request.auth.token.email.lower() == 'ariadnagarcia522@outlook.com'"));
+  assert.ok(!rulesText.includes('cafecitocondios7@gmail.com'), 'Old developer email should not be in rules');
   assert.ok(rulesText.includes('resource.data.userId == request.auth.uid || isOwner()'));
   assert.ok(rulesText.includes("existing().status == 'draft'"));
   assert.ok(rulesText.includes('incoming().createdAt == request.time'));

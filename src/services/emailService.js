@@ -1,7 +1,7 @@
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-const OWNER_EMAIL = import.meta.env.VITE_OWNER_EMAIL || 'cafecitocondios7@gmail.com';
+const OWNER_EMAIL = import.meta.env.VITE_OWNER_EMAIL || 'ariadnagarcia522@outlook.com';
 
 export const isEmailJsConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
@@ -22,7 +22,6 @@ export async function sendQuoteNotificationToOwner(quote) {
   };
 
   if (!isEmailJsConfigured) {
-    console.info('[AG Cleaning EmailJS] Quote submitted in Firestore (EmailJS env vars not configured):', payload);
     return {
       ok: true,
       mode: 'saved',

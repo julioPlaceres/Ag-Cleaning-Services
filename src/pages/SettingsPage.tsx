@@ -205,7 +205,7 @@ export const SettingsPage: React.FC = () => {
           <h1 className="mt-5 font-display text-2xl font-extrabold text-[#111827]">
             Owner Access Only
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+          <p className="mt-2 break-words text-sm leading-relaxed text-[#4B5563]">
             {isAuthenticated
               ? `You are signed in as ${user?.email}. This dashboard is restricted to the authorized AG Organizing & Cleaning owner account (${OWNER_BOOTSTRAP_EMAIL}).`
               : 'This dashboard is restricted to the AG Organizing & Cleaning Services LLC owner account. Sign in with the authorized owner Google account to manage pricing, quotes, locations, gallery photos, reviews, and customers.'}
@@ -428,9 +428,9 @@ export const SettingsPage: React.FC = () => {
     quoteFilter === 'all' ? quotes : quotes.filter((q) => q.status === quoteFilter);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-10 sm:px-6 lg:py-14">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-semibold text-[#0284C7]">Owner Administration</p>
           <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#111827]">
             Owner Settings Dashboard
@@ -443,69 +443,73 @@ export const SettingsPage: React.FC = () => {
           type="button"
           disabled={seedingCatalog}
           onClick={handleSeedCatalog}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#111827] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer"
+          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#111827] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer"
         >
-          <Database className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
+          <Database className="h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
           {seedingCatalog ? 'Syncing Defaults...' : 'Seed Default Syracuse Data'}
         </button>
       </div>
 
-      {/* 6-Tab Navigation */}
-      <div
-        role="tablist"
-        aria-label="Owner dashboard sections"
-        className="mt-8 flex flex-wrap gap-2 border-b border-slate-200 pb-4"
-      >
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                active
-                  ? 'bg-[#38B6FF] text-[#0F172A]'
-                  : 'border border-slate-200 bg-white text-[#4B5563] hover:border-[#38B6FF] hover:text-[#111827]'
-              }`}
-            >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              {tab.label}
-            </button>
-          );
-        })}
+      {/* 6-Tab Navigation (Contained horizontal scroll on mobile so viewport never widens) */}
+      <div className="mt-8 w-full max-w-full overflow-x-auto border-b border-slate-200 pb-3">
+        <div
+          role="tablist"
+          aria-label="Owner dashboard sections"
+          className="flex min-w-max flex-nowrap items-center gap-2 whitespace-nowrap"
+        >
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-[#38B6FF] text-[#0F172A]'
+                    : 'border border-slate-200 bg-white text-[#4B5563] hover:border-[#38B6FF] hover:text-[#111827]'
+                }`}
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* TAB 1: QUOTE REQUESTS */}
       {activeTab === 'quotes' && (
-        <section aria-label="Quote Requests" className="mt-8">
+        <section aria-label="Quote Requests" className="mt-8 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Customer Quote Requests ({filteredQuotes.length})
             </h2>
-            <div className="inline-flex rounded-xl bg-white p-1 border border-slate-200">
-              {(['all', 'submitted', 'reviewed', 'draft'] as const).map((status) => (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => setQuoteFilter(status)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-colors cursor-pointer ${
-                    quoteFilter === status
-                      ? 'bg-[#111827] text-white'
-                      : 'text-[#4B5563] hover:text-[#111827]'
-                  }`}
-                >
-                  {status}
-                </button>
-              ))}
+            <div className="max-w-full overflow-x-auto">
+              <div className="inline-flex min-w-max rounded-xl border border-slate-200 bg-white p-1">
+                {(['all', 'submitted', 'reviewed', 'draft'] as const).map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setQuoteFilter(status)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize whitespace-nowrap transition-colors cursor-pointer ${
+                      quoteFilter === status
+                        ? 'bg-[#111827] text-white'
+                        : 'text-[#4B5563] hover:text-[#111827]'
+                    }`}
+                  >
+                    {status}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           {filteredQuotes.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-[#4B5563]">
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 text-center text-sm text-[#4B5563]">
               No quotes match this filter.
             </div>
           ) : (
@@ -513,10 +517,10 @@ export const SettingsPage: React.FC = () => {
               {filteredQuotes.map((q) => (
                 <article
                   key={q.id}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
+                  className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="space-y-1">
+                    <div className="min-w-0 flex-1 space-y-1">
                       <p className="text-xs font-semibold text-[#4B5563]">
                         <span
                           className={
@@ -535,15 +539,15 @@ export const SettingsPage: React.FC = () => {
                         </span>{' '}
                         · {new Date(q.createdAt).toLocaleDateString()}
                       </p>
-                      <h3 className="font-display text-lg font-bold text-[#111827]">
+                      <h3 className="font-display text-lg font-bold text-[#111827] break-words">
                         {q.serviceName} — {q.customerName}
                       </h3>
-                      <p className="text-sm text-[#4B5563]">
+                      <p className="text-sm text-[#4B5563] break-words">
                         {q.customerEmail || 'No email'} · {q.customerAddress || 'No address'}
                       </p>
-                      <p className="text-sm font-medium text-[#111827]">{q.summaryText}</p>
+                      <p className="text-sm font-medium text-[#111827] break-words">{q.summaryText}</p>
                     </div>
-                    <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums">
+                    <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums shrink-0">
                       {formatCurrency(q.total)}
                     </p>
                   </div>
@@ -589,9 +593,9 @@ export const SettingsPage: React.FC = () => {
 
       {/* TAB 2: CALCULATOR PRICING */}
       {activeTab === 'pricing' && (
-        <section aria-label="Calculator Pricing" className="mt-8">
+        <section aria-label="Calculator Pricing" className="mt-8 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="font-display text-xl font-bold text-[#111827]">
                 Live Calculator Pricing (All 7 Services)
               </h2>
@@ -626,7 +630,7 @@ export const SettingsPage: React.FC = () => {
               return (
                 <div
                   key={svc.id}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+                  className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-xs"
                 >
                   <h3 className="font-display text-lg font-bold text-[#111827]">
                     {svc.name}
@@ -734,7 +738,7 @@ export const SettingsPage: React.FC = () => {
         <section aria-label="Manage Locations" className="mt-8 grid gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleAddLocation}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
           >
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Add Service Location
@@ -744,7 +748,7 @@ export const SettingsPage: React.FC = () => {
               <label htmlFor="loc-name" className="block text-sm font-medium text-[#111827]">
                 City / Town Name
               </label>
-              <div className="mt-1 flex gap-2">
+              <div className="mt-1 flex flex-col gap-2 sm:flex-row">
                 <input
                   id="loc-name"
                   type="text"
@@ -752,22 +756,22 @@ export const SettingsPage: React.FC = () => {
                   value={locName}
                   onChange={(e) => setLocName(e.target.value)}
                   placeholder="e.g., Baldwinsville"
-                  className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#38B6FF] focus:outline-none"
+                  className="w-full min-w-0 sm:flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#38B6FF] focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={lookingUpCoords}
                   onClick={handleLookupCoords}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#FF49B8] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#e838a5] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-[#FF49B8] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#e838a5] whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {lookingUpCoords ? 'Looking up...' : 'Lookup Coordinates'}
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="loc-lat" className="block text-sm font-medium text-[#111827]">
                   Latitude
                 </label>
@@ -782,7 +786,7 @@ export const SettingsPage: React.FC = () => {
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-[#38B6FF] focus:outline-none"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="loc-lng" className="block text-sm font-medium text-[#111827]">
                   Longitude
                 </label>
@@ -799,8 +803,8 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="loc-county" className="block text-sm font-medium text-[#111827]">
                   County
                 </label>
@@ -812,7 +816,7 @@ export const SettingsPage: React.FC = () => {
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#38B6FF] focus:outline-none"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="loc-zip" className="block text-sm font-medium text-[#111827]">
                   ZIP Code(s)
                 </label>
@@ -856,20 +860,20 @@ export const SettingsPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="lg:col-span-7 space-y-3">
+          <div className="min-w-0 lg:col-span-7 space-y-3">
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Active Service Areas ({locations.length})
             </h2>
             {locations.map((loc) => (
               <div
                 key={loc.id}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
+                className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
               >
-                <div>
-                  <p className="font-display text-base font-bold text-[#111827]">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-base font-bold text-[#111827] break-words">
                     {loc.name}, NY
                   </p>
-                  <p className="text-xs text-[#4B5563] tabular-nums">
+                  <p className="text-xs text-[#4B5563] tabular-nums break-words">
                     {[loc.county, loc.zip].filter(Boolean).join(' · ')} · ({loc.lat}, {loc.lng})
                   </p>
                 </div>
@@ -881,7 +885,7 @@ export const SettingsPage: React.FC = () => {
                     showToast(`Removed ${loc.name}.`, 'info');
                   }}
                   aria-label={`Remove ${loc.name}`}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   Remove
@@ -894,10 +898,10 @@ export const SettingsPage: React.FC = () => {
 
       {/* TAB 4: GALLERY */}
       {activeTab === 'gallery' && (
-        <section aria-label="Manage Gallery" className="mt-8 space-y-8">
+        <section aria-label="Manage Gallery" className="mt-8 min-w-0 space-y-8">
           <form
             onSubmit={handleAddGallery}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs"
           >
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Add Work Photo
@@ -906,7 +910,7 @@ export const SettingsPage: React.FC = () => {
               Upload an image file (when Firebase Storage is enabled) or paste a hosted image URL.
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="gal-file" className="block text-sm font-medium text-[#111827]">
                   Image File (Optional)
                 </label>
@@ -915,7 +919,7 @@ export const SettingsPage: React.FC = () => {
                   type="file"
                   accept="image/*"
                   onChange={(e) => setGalleryFile(e.target.files?.[0] || null)}
-                  className="mt-1 block w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-3 py-2 text-xs text-[#4B5563] file:mr-3 file:rounded-lg file:border-0 file:bg-[#38B6FF] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#0F172A]"
+                  className="mt-1 block w-full max-w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-3 py-2 text-xs text-[#4B5563] file:mr-3 file:rounded-lg file:border-0 file:bg-[#38B6FF] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#0F172A]"
                 />
               </div>
               <div>
@@ -1013,7 +1017,7 @@ export const SettingsPage: React.FC = () => {
         <section aria-label="Manage Reviews" className="mt-8 grid gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleAddReview}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
           >
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Add Customer Review
@@ -1034,8 +1038,8 @@ export const SettingsPage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="rev-rating" className="block text-sm font-medium text-[#111827]">
                   Star Rating (1–5)
                 </label>
@@ -1052,7 +1056,7 @@ export const SettingsPage: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="rev-date" className="block text-sm font-medium text-[#111827]">
                   Date
                 </label>
@@ -1066,8 +1070,8 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="rev-loc" className="block text-sm font-medium text-[#111827]">
                   Town
                 </label>
@@ -1079,7 +1083,7 @@ export const SettingsPage: React.FC = () => {
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#38B6FF] focus:outline-none"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="rev-svc" className="block text-sm font-medium text-[#111827]">
                   Service
                 </label>
@@ -1117,17 +1121,17 @@ export const SettingsPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="lg:col-span-7 space-y-4">
+          <div className="min-w-0 lg:col-span-7 space-y-4">
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Published Reviews ({reviews.length})
             </h2>
             {reviews.map((rev) => (
               <div
                 key={rev.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
+                className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star
@@ -1140,10 +1144,10 @@ export const SettingsPage: React.FC = () => {
                       ))}
                       <span className="ml-2 text-xs text-[#4B5563]">{rev.date}</span>
                     </div>
-                    <p className="mt-1.5 font-display text-base font-bold text-[#111827]">
+                    <p className="mt-1.5 font-display text-base font-bold text-[#111827] break-words">
                       {rev.author}
                     </p>
-                    <p className="mt-1 text-sm text-[#4B5563]">&ldquo;{rev.comment}&rdquo;</p>
+                    <p className="mt-1 text-sm text-[#4B5563] break-words">&ldquo;{rev.comment}&rdquo;</p>
                   </div>
                   <button
                     type="button"
@@ -1169,7 +1173,7 @@ export const SettingsPage: React.FC = () => {
         <section aria-label="Manage Customers" className="mt-8 grid gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleAddCustomer}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs lg:col-span-5 h-fit space-y-4"
           >
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Add Customer Record
@@ -1235,20 +1239,20 @@ export const SettingsPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="lg:col-span-7 space-y-3">
+          <div className="min-w-0 lg:col-span-7 space-y-3">
             <h2 className="font-display text-xl font-bold text-[#111827]">
               Registered Customers ({customers.length})
             </h2>
             {customers.map((cust) => (
               <div
                 key={cust.id}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
+                className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs"
               >
-                <div className="min-w-0">
-                  <p className="font-display text-base font-bold text-[#111827]">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-base font-bold text-[#111827] break-words">
                     {cust.name}
                   </p>
-                  <p className="text-xs text-[#4B5563] truncate">
+                  <p className="text-xs text-[#4B5563] break-words">
                     {cust.email} · {cust.address}
                   </p>
                 </div>

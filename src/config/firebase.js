@@ -11,9 +11,12 @@ import {
 import { getStorage } from 'firebase/storage';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-export const OWNER_BOOTSTRAP_EMAIL = 'cafecitocondios7@gmail.com';
+export const OWNER_BOOTSTRAP_EMAIL = (
+  import.meta.env.VITE_OWNER_EMAIL || 'ariadnagarcia522@outlook.com'
+)
+  .trim()
+  .toLowerCase();
 export const isFirebaseConfigured = true;
-export const isDemoMode = false;
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);

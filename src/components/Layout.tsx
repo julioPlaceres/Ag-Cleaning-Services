@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   Phone,
+  Mail,
   LogOut,
   CheckCircle2,
   AlertCircle,
@@ -48,27 +49,25 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     }`;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#111827]">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#F8FAFC] text-[#111827]">
       {/* Sticky Top Header (Desktop 3-zone contract; Compact 56px Mobile top bar) */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 md:h-16 max-w-6xl items-center justify-between gap-4 md:gap-8 px-4 sm:px-6">
-          {/* Zone 1: Brand logo + single-line wordmark */}
+      <header className="sticky top-0 inset-x-0 z-30 w-full max-w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 md:h-16 max-w-6xl items-center justify-between gap-3 lg:gap-6 px-4 sm:px-6">
+          {/* Zone 1: Brand logo only */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-display text-base sm:text-lg font-extrabold tracking-tight text-[#111827] whitespace-nowrap shrink-0"
+            aria-label="AG Organizing & Cleaning Services LLC — Home"
+            className="flex items-center shrink-0"
           >
             <img
-              src="/assets/aistudio/image_c30ec48c.png"
-              alt="AG Organizing & Cleaning Services LLC logo"
+              src="/logo.png"
+              alt="AG Organizing & Cleaning Services LLC"
               className="h-10 sm:h-12 w-auto object-contain shrink-0"
             />
-            <span>
-              <span className="text-[#0284C7]">AG</span> Organizing &amp; Cleaning
-            </span>
           </Link>
 
           {/* Zone 2: Desktop Navigation Links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-4 lg:gap-6">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -81,8 +80,15 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Action (Desktop) / Compact Drawer Trigger (Mobile) */}
-          <div className="hidden md:flex items-center shrink-0">
+          {/* Zone 3: Desktop Phone + Primary CTA / Compact Drawer Trigger (Mobile) */}
+          <div className="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
+            <a
+              href={BUSINESS_INFO.phoneHref}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0"
+            >
+              <Phone className="h-4 w-4 text-[#FF49B8] shrink-0" aria-hidden="true" />
+              <span>{BUSINESS_INFO.phone}</span>
+            </a>
             <Link
               to="/calculator"
               className="rounded-xl bg-[#38B6FF] px-4 py-2 text-sm font-bold text-[#0F172A] hover:bg-[#22a8f5] transition-colors whitespace-nowrap shrink-0"
@@ -96,7 +102,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
             aria-expanded={drawerOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#111827] hover:bg-slate-100 md:hidden cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#111827] hover:bg-slate-100 md:hidden cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -113,18 +119,20 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-white p-5 shadow-2xl">
+          <div className="fixed inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-white p-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-              <div className="flex items-center gap-2.5">
+              <Link
+                to="/"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="AG Organizing & Cleaning Services LLC — Home"
+                className="flex items-center shrink-0"
+              >
                 <img
-                  src="/assets/aistudio/image_c30ec48c.png"
-                  alt="AG Organizing & Cleaning logo"
+                  src="/logo.png"
+                  alt="AG Organizing & Cleaning Services LLC"
                   className="h-10 w-auto object-contain shrink-0"
                 />
-                <span className="font-display text-base font-extrabold text-[#111827]">
-                  <span className="text-[#0284C7]">AG</span> Cleaning
-                </span>
-              </div>
+              </Link>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
@@ -215,18 +223,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 pb-20 md:pb-0">{children}</main>
+      <main className="w-full max-w-full min-w-0 flex-1 pb-20 md:pb-0">{children}</main>
 
       {/* Dark Charcoal Footer (#222222) */}
-      <footer className="bg-[#222222] text-slate-200 pb-24 md:pb-0">
+      <footer className="w-full max-w-full bg-[#222222] text-slate-200 pb-24 md:pb-0">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {/* Brand & Phone */}
-            <div className="space-y-4">
+            <div className="min-w-0 space-y-4">
               <div className="inline-flex items-center rounded-2xl bg-white p-2.5 shadow-sm">
                 <img
-                  src="/assets/aistudio/image_c30ec48c.png"
-                  alt="AG Organizing & Cleaning Services LLC logo"
+                  src="/logo.png"
+                  alt="AG Organizing & Cleaning Services LLC"
                   className="h-16 w-auto object-contain"
                 />
               </div>
@@ -236,13 +244,22 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               <p className="text-sm leading-relaxed text-slate-300">
                 Family-owned residential and commercial cleaning and organizing across Syracuse and Upstate New York.
               </p>
-              <a
-                href={BUSINESS_INFO.phoneHref}
-                className="inline-flex items-center gap-2 text-base font-bold text-[#38B6FF] hover:underline"
-              >
-                <Phone className="h-4 w-4 text-[#FF49B8]" aria-hidden="true" />
-                {BUSINESS_INFO.phone}
-              </a>
+              <div className="flex flex-col items-start gap-2">
+                <a
+                  href={BUSINESS_INFO.phoneHref}
+                  className="inline-flex items-center gap-2 text-base font-bold text-[#38B6FF] hover:underline"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[#FF49B8]" aria-hidden="true" />
+                  {BUSINESS_INFO.phone}
+                </a>
+                <a
+                  href={`mailto:${BUSINESS_INFO.email}`}
+                  className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-[#38B6FF] break-all transition-colors"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#FF49B8]" aria-hidden="true" />
+                  {BUSINESS_INFO.email}
+                </a>
+              </div>
               <div className="pt-1">
                 <PWAInstallButton variant="dark" />
               </div>
@@ -376,7 +393,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Mobile Fixed Bottom Tab Bar (h-16 = 64px; combined with 56px top bar = 120px < 15% of 844px) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden pb-safe"
+        className="fixed bottom-0 inset-x-0 z-40 w-full max-w-full border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden pb-safe"
       >
         <div className="grid h-16 grid-cols-5 items-center">
           {navItems.map((item) => {
@@ -389,7 +406,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex min-h-[44px] flex-col items-center justify-center gap-1 transition-colors ${
+                className={`flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-1 transition-colors ${
                   active ? 'text-[#0284C7]' : 'text-[#4B5563]'
                 }`}
               >
@@ -397,7 +414,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   className={`h-5 w-5 ${active ? 'text-[#FF49B8]' : ''}`}
                   aria-hidden="true"
                 />
-                <span className="text-[11px] font-semibold tracking-tight leading-none">
+                <span className="truncate text-[11px] font-semibold tracking-tight leading-none">
                   {item.label === 'Calculator' ? 'Quote' : item.label}
                 </span>
               </Link>
@@ -409,7 +426,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Accessible Toast Notifications */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-20 right-4 z-50 flex max-w-sm flex-col gap-2 md:bottom-6"
+        className="pointer-events-none fixed bottom-20 left-4 right-4 z-50 flex max-w-sm flex-col gap-2 sm:left-auto md:bottom-6"
       >
         {toasts.map((toast: { id: string; message: string; type: string }) => (
           <div

@@ -15,7 +15,7 @@
    - Every string field enforces explicit `.size()` bounds matching `firebase-blueprint.json`.
    - `quotes.breakdown` list is strictly bounded (`size() <= 30`) with element type checking.
    - Single-document paths enforce `isValidId(id)` (`^[a-zA-Z0-9_\-]+$`, `<= 128` chars).
-6. **Verified Email Gate**: All authenticated write operations require `request.auth.token.email_verified == true`, including bootstrapped owner recognition (`cafecitocondios7@gmail.com`).
+6. **Verified Email Gate**: All authenticated write operations require `request.auth.token.email_verified == true`, including bootstrapped owner recognition (`ariadnagarcia522@outlook.com`).
 
 ## 2. The "Dirty Dozen" Adversarial Payloads
 
@@ -32,4 +32,4 @@
 | 9 | Value Poisoning (Oversized String) | `CREATE /quotes/{id}` | `{ ..., summaryText: "A".repeat(2000) }` | `PERMISSION_DENIED` |
 | 10 | Array Bombing | `CREATE /quotes/{id}` | `{ ..., breakdown: Array(100).fill({ label: "x", amount: 1 }) }` | `PERMISSION_DENIED` |
 | 11 | Client-Forged Timestamp | `CREATE /quotes/{id}` | `{ ..., createdAt: "2020-01-01T00:00:00Z" }` (not `request.time`) | `PERMISSION_DENIED` |
-| 12 | Unverified Admin Email Spoof | `WRITE /settings/pricingConfig` | Auth token `{ email: "cafecitocondios7@gmail.com", email_verified: false }` | `PERMISSION_DENIED` |
+| 12 | Unverified Admin Email Spoof | `WRITE /settings/pricingConfig` | Auth token `{ email: "ariadnagarcia522@outlook.com", email_verified: false }` | `PERMISSION_DENIED` |

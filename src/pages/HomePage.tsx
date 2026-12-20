@@ -68,12 +68,12 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="w-full max-w-full overflow-x-clip">
       {/* 1. Hero Section */}
       <section className="bg-white border-b border-slate-200/80">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
           <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="flex flex-col justify-center lg:col-span-6">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
               <p className="text-sm font-semibold text-[#0284C7]">
                 Syracuse &amp; Upstate New York · Family-Owned
               </p>
@@ -113,13 +113,13 @@ export const HomePage: React.FC = () => {
                   {BUSINESS_INFO.phone}
                 </a>
                 <span aria-hidden="true" className="text-slate-300">·</span>
-                <span className="whitespace-nowrap">Residential, Airbnb &amp; Commercial</span>
+                <span>Residential, Airbnb &amp; Commercial</span>
                 <span aria-hidden="true" className="hidden xl:inline text-slate-300">·</span>
-                <span className="whitespace-nowrap">Insured Local Team</span>
+                <span>Insured Local Team</span>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="h-full overflow-hidden rounded-3xl bg-slate-100 shadow-lg shadow-slate-900/8">
                 <SafeImage
                   src={HERO_IMAGE_PATH}
@@ -136,7 +136,7 @@ export const HomePage: React.FC = () => {
       {/* 2. About Section ("Who are we?") */}
       <section aria-labelledby="about-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="overflow-hidden rounded-3xl bg-white shadow-md shadow-slate-900/6">
               <SafeImage
                 src={SEED_GALLERY[1].url}
@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
               />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-sm font-semibold text-[#0284C7]">Who are we?</p>
             <h2
               id="about-heading"

@@ -183,7 +183,7 @@ export const CalculatorPage: React.FC = () => {
   }, [activeFilter]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-10 sm:px-6 lg:py-14">
       {/* Page Header */}
       <div className="max-w-3xl">
         <p className="text-sm font-semibold text-[#0284C7]">Instant Quote Generator</p>
@@ -196,43 +196,45 @@ export const CalculatorPage: React.FC = () => {
       </div>
 
       {/* Interactive Service Filter Bar */}
-      <div
-        role="tablist"
-        aria-label="Filter calculator services"
-        className="mt-8 flex flex-wrap items-center gap-2"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeFilter === 'All'}
-          onClick={() => setActiveFilter('All')}
-          className={`min-h-[40px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-            activeFilter === 'All'
-              ? 'bg-[#111827] text-white'
-              : 'bg-white text-[#4B5563] border border-slate-200 hover:border-[#38B6FF] hover:text-[#111827]'
-          }`}
+      <div className="mt-8 w-full max-w-full overflow-x-auto pb-1">
+        <div
+          role="tablist"
+          aria-label="Filter calculator services"
+          className="flex min-w-max flex-nowrap items-center gap-2 sm:min-w-0 sm:flex-wrap"
         >
-          All 7 Services
-        </button>
-        {SERVICE_DEFINITIONS.map((svc) => (
           <button
-            key={svc.id}
             type="button"
             role="tab"
-            aria-selected={activeFilter === svc.id}
-            onClick={() => {
-              setActiveFilter(svc.id);
-              setHighlightedService(svc.id);
-            }}
+            aria-selected={activeFilter === 'All'}
+            onClick={() => setActiveFilter('All')}
             className={`min-h-[40px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeFilter === svc.id
-                ? 'bg-[#38B6FF] text-[#0F172A]'
+              activeFilter === 'All'
+                ? 'bg-[#111827] text-white'
                 : 'bg-white text-[#4B5563] border border-slate-200 hover:border-[#38B6FF] hover:text-[#111827]'
             }`}
           >
-            {svc.shortName}
+            All 7 Services
           </button>
-        ))}
+          {SERVICE_DEFINITIONS.map((svc) => (
+            <button
+              key={svc.id}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === svc.id}
+              onClick={() => {
+                setActiveFilter(svc.id);
+                setHighlightedService(svc.id);
+              }}
+              className={`min-h-[40px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeFilter === svc.id
+                  ? 'bg-[#38B6FF] text-[#0F172A]'
+                  : 'bg-white text-[#4B5563] border border-slate-200 hover:border-[#38B6FF] hover:text-[#111827]'
+              }`}
+            >
+              {svc.shortName}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Service Calculator Cards Grid */}
@@ -257,7 +259,7 @@ export const CalculatorPage: React.FC = () => {
                 cardRefs.current[svc.id] = el;
               }}
               aria-labelledby={`calc-heading-${svc.id}`}
-              className={`flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-shadow ${
+              className={`flex min-w-0 flex-col rounded-2xl bg-white p-4 sm:p-6 shadow-sm transition-shadow ${
                 isHighlighted
                   ? 'ring-2 ring-[#38B6FF] shadow-md shadow-[#38B6FF]/15'
                   : 'border border-slate-200/80'
@@ -313,7 +315,7 @@ export const CalculatorPage: React.FC = () => {
                       }}
                       className="ag-slider mt-3 w-full cursor-pointer"
                     />
-                    <div className="mt-1.5 flex justify-between text-xs text-[#4B5563] tabular-nums">
+                    <div className="mt-1.5 flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#4B5563] tabular-nums">
                       <span>{svc.slider.min.toLocaleString()} sq ft</span>
                       <span>
                         +{formatCurrency(svcPricing.sqFtTierPrice ?? 0)} / {svc.slider.tierSize} sq ft

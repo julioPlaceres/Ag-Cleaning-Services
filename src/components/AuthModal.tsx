@@ -50,13 +50,13 @@ export const AuthModal: React.FC = () => {
     >
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             <img
-              src="/assets/aistudio/image_c30ec48c.png"
-              alt="AG Organizing & Cleaning logo"
+              src="/logo.png"
+              alt="AG Organizing & Cleaning Services LLC"
               className="h-12 w-auto shrink-0 object-contain"
             />
-            <div>
+            <div className="min-w-0">
               <h2 id="auth-modal-heading" className="font-display text-xl font-bold text-[#111827]">
                 Sign in with Google
               </h2>

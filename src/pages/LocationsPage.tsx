@@ -105,10 +105,10 @@ export const LocationsPage: React.FC = () => {
   const syracuseCenter: [number, number] = [43.095, -76.125];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-10 sm:px-6 lg:py-14">
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="max-w-2xl">
+        <div className="min-w-0 max-w-2xl">
           <p className="text-sm font-semibold text-[#0284C7]">Syracuse &amp; Upstate NY Coverage</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             Service Locations
@@ -129,7 +129,7 @@ export const LocationsPage: React.FC = () => {
       {/* Split-Screen Desktop / Stacked Mobile */}
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         {/* Left Sidebar List */}
-        <aside className="flex flex-col rounded-2xl border border-slate-200/80 bg-white shadow-xs lg:col-span-5 lg:max-h-[600px]">
+        <aside className="flex min-w-0 flex-col rounded-2xl border border-slate-200/80 bg-white shadow-xs lg:col-span-5 lg:max-h-[600px]">
           <div className="border-b border-slate-200 p-4">
             <label htmlFor="location-search" className="sr-only">
               Search service areas
@@ -178,7 +178,7 @@ export const LocationsPage: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                             active
@@ -188,21 +188,21 @@ export const LocationsPage: React.FC = () => {
                         >
                           <MapPin className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <div>
-                          <p className="font-display text-base font-bold text-[#111827]">
+                        <div className="min-w-0">
+                          <p className="font-display text-base font-bold text-[#111827] break-words">
                             {loc.name}, NY
                           </p>
-                          <p className="text-xs text-[#4B5563]">
+                          <p className="text-xs text-[#4B5563] break-words">
                             {[loc.county, loc.zip].filter(Boolean).join(' · ')}
                           </p>
                         </div>
                       </div>
-                      <span className="text-xs font-medium text-[#4B5563] tabular-nums">
+                      <span className="shrink-0 text-[11px] sm:text-xs font-medium text-[#4B5563] tabular-nums">
                         {loc.lat.toFixed(2)}, {loc.lng.toFixed(2)}
                       </span>
                     </div>
                     {loc.notes && (
-                      <p className="mt-2 pl-10 text-xs leading-relaxed text-[#4B5563]">
+                      <p className="mt-2 pl-10 text-xs leading-relaxed text-[#4B5563] break-words">
                         {loc.notes}
                       </p>
                     )}
@@ -214,7 +214,7 @@ export const LocationsPage: React.FC = () => {
         </aside>
 
         {/* Right Interactive Leaflet Map (with Graceful Offline Fallback) */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {!isOnline ? (
             <div
               data-testid="offline-locations-fallback"

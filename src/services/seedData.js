@@ -3,9 +3,9 @@ import { DEFAULT_PRICING_CONFIG } from '../utils/pricing';
 export const BUSINESS_INFO = {
   name: 'AG Organizing & Cleaning Services LLC',
   shortName: 'AG Organizing & Cleaning',
-  phone: '315-380-6543',
-  phoneHref: 'tel:+13153806543',
-  email: 'hello@agcleaningny.com',
+  phone: '(315) 219-6543',
+  phoneHref: 'tel:+13152196543',
+  email: 'ariadnagarcia522@outlook.com',
   region: 'Syracuse & Upstate New York',
   hours: [
     { days: 'Mon – Wed', time: '9:00 AM – 5:00 PM' },
@@ -194,105 +194,6 @@ export const SEED_REVIEWS = [
     comment:
       'Our physical therapy suite looks fresh every Monday morning. Transparent pricing from the calculator and responsive communication with the owner.',
     date: '2026-12-06',
-  },
-];
-
-export const SEED_CUSTOMERS = [
-  {
-    id: 'demo-customer-1',
-    name: 'Sarah Jenkins',
-    email: 'sarah.jenkins@example.com',
-    address: '214 Willow Brook Ln, Liverpool, NY 13088',
-    role: 'customer',
-    createdAt: '2026-10-12T15:00:00.000Z',
-  },
-  {
-    id: 'demo-customer-2',
-    name: 'David Morales',
-    email: 'david.morales@example.com',
-    address: '89 Seneca St, Manlius, NY 13104',
-    role: 'customer',
-    createdAt: '2026-11-03T12:15:00.000Z',
-  },
-  {
-    id: 'demo-customer-3',
-    name: 'Claire Bennett',
-    email: 'claire.bennett@example.com',
-    address: '440 West Genesee St, Camillus, NY 13031',
-    role: 'customer',
-    createdAt: '2026-11-21T09:45:00.000Z',
-  },
-];
-
-export const SEED_OWNER = {
-  id: 'demo-owner-1',
-  name: 'Ana Gonzalez (Owner)',
-  email: 'owner@agcleaningny.com',
-  address: 'Syracuse, NY 13202',
-  role: 'owner',
-};
-
-export const SEED_QUOTES = [
-  {
-    id: 'quote-1001',
-    userId: 'demo-customer-1',
-    customerName: 'Sarah Jenkins',
-    customerEmail: 'sarah.jenkins@example.com',
-    customerAddress: '214 Willow Brook Ln, Liverpool, NY 13088',
-    serviceId: 'deep',
-    serviceName: 'Deep Cleaning',
-    total: 418,
-    summaryText: '2,000 sq ft · 2 Bathrooms · 1 Half Bathrooms · 3 Bedrooms · 1 Kitchens',
-    breakdown: [
-      { label: 'Deep Cleaning Base', amount: 175 },
-      { label: 'Area Adjustment (2,000 sq ft)', amount: 70 },
-      { label: '2 × Bathrooms', amount: 70 },
-      { label: '1 × Half Bathrooms', amount: 18 },
-      { label: '3 × Bedrooms', amount: 72 },
-      { label: '1 × Kitchens', amount: 45 },
-    ],
-    status: 'draft',
-    createdAt: '2026-12-10T14:22:00.000Z',
-  },
-  {
-    id: 'quote-1002',
-    userId: 'demo-customer-1',
-    customerName: 'Sarah Jenkins',
-    customerEmail: 'sarah.jenkins@example.com',
-    customerAddress: '214 Willow Brook Ln, Liverpool, NY 13088',
-    serviceId: 'regular',
-    serviceName: 'Regular Cleaning',
-    total: 267,
-    summaryText: '1,500 sq ft · 2 Bathrooms · 1 Half Bathrooms · 3 Bedrooms · 1 Kitchens',
-    breakdown: [
-      { label: 'Regular Cleaning Base', amount: 110 },
-      { label: 'Area Adjustment (1,500 sq ft)', amount: 25 },
-      { label: '2 × Bathrooms', amount: 44 },
-      { label: '1 × Half Bathrooms', amount: 12 },
-      { label: '3 × Bedrooms', amount: 48 },
-      { label: '1 × Kitchens', amount: 28 },
-    ],
-    status: 'submitted',
-    createdAt: '2026-12-12T10:05:00.000Z',
-  },
-  {
-    id: 'quote-1003',
-    userId: 'demo-customer-2',
-    customerName: 'David Morales',
-    customerEmail: 'david.morales@example.com',
-    customerAddress: '89 Seneca St, Manlius, NY 13104',
-    serviceId: 'moveInOut',
-    serviceName: 'Move In/Out Cleaning',
-    total: 424,
-    summaryText: '2,000 sq ft · 8 Windows · Add-ons: Inside Appliances',
-    breakdown: [
-      { label: 'Move In/Out Cleaning Base', amount: 220 },
-      { label: 'Area Adjustment (2,000 sq ft)', amount: 80 },
-      { label: '8 × Windows', amount: 64 },
-      { label: 'Add-on: Inside Appliances', amount: 50 },
-    ],
-    status: 'submitted',
-    createdAt: '2026-12-13T16:40:00.000Z',
   },
 ];
 

@@ -13,7 +13,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'assets/aistudio/image_c30ec48c.png',
+          'logo.png',
           'icon.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',
@@ -32,8 +32,8 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
-              src: '/assets/aistudio/image_c30ec48c.png',
-              sizes: '504x495',
+              src: '/logo.png',
+              sizes: '207x187',
               type: 'image/png',
               purpose: 'any',
             },

@@ -222,9 +222,9 @@ export const ProfilePage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-10 sm:px-6 lg:py-14">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-semibold text-[#0284C7]">Customer Portal</p>
           <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#111827]">
             My Profile &amp; Quotes
@@ -243,7 +243,7 @@ export const ProfilePage: React.FC = () => {
         {/* Profile Details Form */}
         <section
           aria-labelledby="profile-details-heading"
-          className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5 h-fit"
+          className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs lg:col-span-5 h-fit"
         >
           <h2 id="profile-details-heading" className="font-display text-xl font-bold text-[#111827]">
             Profile Details
@@ -314,7 +314,7 @@ export const ProfilePage: React.FC = () => {
         </section>
 
         {/* My Quotes List */}
-        <section aria-labelledby="my-quotes-heading" className="lg:col-span-7">
+        <section aria-labelledby="my-quotes-heading" className="min-w-0 lg:col-span-7">
           <div className="flex items-center justify-between gap-4">
             <h2 id="my-quotes-heading" className="font-display text-xl font-bold text-[#111827]">
               My Quotes ({quotes.length})
@@ -326,7 +326,7 @@ export const ProfilePage: React.FC = () => {
               Loading your saved quotes...
             </div>
           ) : quotes.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+            <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 text-center">
               <p className="font-display text-lg font-bold text-[#111827]">No saved quotes yet</p>
               <p className="mt-1 text-sm text-[#4B5563]">
                 Use our interactive calculator to build an estimate and save it here as a draft or send it to our team.
@@ -345,21 +345,21 @@ export const ProfilePage: React.FC = () => {
                 <article
                   key={quote.id}
                   data-testid={`quote-card-${quote.id}`}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
+                  className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
                         <StatusLabel status={quote.status} />
                         <span aria-hidden="true">·</span>
                         <span>{new Date(quote.createdAt).toLocaleDateString()}</span>
                       </div>
-                      <h3 className="mt-1 font-display text-lg font-bold text-[#111827]">
+                      <h3 className="mt-1 font-display text-lg font-bold text-[#111827] break-words">
                         {quote.serviceName}
                       </h3>
-                      <p className="mt-1 text-sm text-[#4B5563]">{quote.summaryText}</p>
+                      <p className="mt-1 text-sm text-[#4B5563] break-words">{quote.summaryText}</p>
                     </div>
-                    <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums">
+                    <p className="font-display text-2xl font-extrabold text-[#111827] tabular-nums shrink-0">
                       {formatCurrency(quote.total)}
                     </p>
                   </div>

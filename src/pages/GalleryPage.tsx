@@ -76,9 +76,9 @@ export const GalleryPage: React.FC = () => {
       : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-10 sm:px-6 lg:py-14">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="max-w-2xl">
+        <div className="min-w-0 max-w-2xl">
           <p className="text-sm font-semibold text-[#0284C7]">Our Work Across Syracuse</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             Cleaning &amp; Organizing Gallery
@@ -97,26 +97,32 @@ export const GalleryPage: React.FC = () => {
       </div>
 
       {/* Category Filter Buttons */}
-      <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery by service">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === cat}
-            onClick={() => {
-              setActiveCategory(cat);
-              setLightboxIndex(null);
-            }}
-            className={`min-h-[40px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeCategory === cat
-                ? 'bg-[#111827] text-white'
-                : 'border border-slate-200 bg-white text-[#4B5563] hover:border-[#38B6FF] hover:text-[#111827]'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+      <div className="mt-8 w-full max-w-full overflow-x-auto pb-1">
+        <div
+          className="flex min-w-max flex-nowrap gap-2 sm:min-w-0 sm:flex-wrap"
+          role="tablist"
+          aria-label="Filter gallery by service"
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat}
+              onClick={() => {
+                setActiveCategory(cat);
+                setLightboxIndex(null);
+              }}
+              className={`min-h-[40px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeCategory === cat
+                  ? 'bg-[#111827] text-white'
+                  : 'border border-slate-200 bg-white text-[#4B5563] hover:border-[#38B6FF] hover:text-[#111827]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Responsive Photo Grid */}
